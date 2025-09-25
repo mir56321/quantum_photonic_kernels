@@ -61,3 +61,10 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# web
+.html
+
+#test new methods
+test_new.ipynb
+02_tetromino_jax — копия.ipynb

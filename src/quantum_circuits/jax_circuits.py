@@ -202,12 +202,12 @@ def pl_U4_jax(Matrix2: jnp.ndarray, p: str) -> jnp.ndarray:
 @partial(jax.jit, static_argnums=(2,))  # Make layers static
 def _compute_Uf2_for_point_jax(point: jnp.ndarray, THETA: jnp.ndarray, layers: int) -> jnp.ndarray:
     Uf = jnp.eye(2, dtype=jnp.complex64)
-    point_dim=len(point)
+    point_dim=len(point)//3
 
     for n in range(layers):  # Now this works because layers is static
         Usf = jnp.eye(2, dtype=jnp.complex64)
-        for k in range(len(point)//3):
-            U_theta_param = THETA[k*3 + n*point_dim : k*3 + n*point_dim + 3]
+        for k in range(point_dim):
+            U_theta_param = THETA[n*point_dim : n*point_dim + 3]
             U_theta = Uq_jax(U_theta_param)
             
             U_x_param = point[k*3 : k*3 + 3]
@@ -224,12 +224,12 @@ def _compute_Uf4_CNOT_for_point_jax(point: jnp.ndarray, THETA: jnp.ndarray, laye
                         [0, 1, 0, 0],
                         [0, 0, 0, 1],
                         [0, 0, 1, 0]], dtype=jnp.int32)
-    point_dim=len(point)
+    point_dim=len(point)//3
 
     for n in range(layers):
         Usf = jnp.eye(4, dtype=jnp.complex64)
-        for k in range(len(point)//3):
-            U_theta_param = THETA[k*3 + n*9 : k*3 + n*9 + 3]
+        for k in range(point_dim):
+            U_theta_param = THETA[n*point_dim :  n*point_dim + 3]
             U_theta = Uq_jax(U_theta_param)
             
             U_x_param = point[k*3 : k*3 + 3]
@@ -256,12 +256,12 @@ def _compute_Uf4_CNOT_for_point_jax(point: jnp.ndarray, THETA: jnp.ndarray, laye
 def _compute_Uf4_beamspl_for_point_jax(point: jnp.ndarray, THETA: jnp.ndarray, layers: int) -> jnp.ndarray:
     Uf = jnp.eye(4, dtype=jnp.complex64)
     U_bs = Uq_jax([jnp.pi/4, jnp.pi/4, -jnp.pi/4])
-    point_dim=len(point)
+    point_dim=len(point)//3
 
     for n in range(layers):
         Usf = jnp.eye(4, dtype=jnp.complex64)
-        for k in range(len(point)//3):
-            U_theta_param = THETA[k*3 + n*point_dim : k*3 + n*point_dim + 3]
+        for k in range(point_dim):
+            U_theta_param = THETA[n*point_dim : n*point_dim + 3]
             U_theta = Uq_jax(U_theta_param)
             
             U_x_param = point[k*3 : k*3 + 3]
@@ -291,12 +291,12 @@ def _compute_Uf6_beamspl_for_point_jax(point: jnp.ndarray, THETA: jnp.ndarray, l
     Uf = jnp.eye(6, dtype=jnp.complex64)
     # beam_splitter_params should be pre-calculated Uq([jnp.pi/4, jnp.pi/4, -jnp.pi/4])
     U_bs = Uq_jax([jnp.pi/4, jnp.pi/4, -jnp.pi/4])
-    point_dim=len(point)
+    point_dim=len(point)//3
 
     for n in range(layers):
         Usf = jnp.eye(6, dtype=jnp.complex64)
-        for k in range(len(point)//3):
-            U_theta_param = THETA[k*3 + n*point_dim : k*3 + n*point_dim + 3]
+        for k in range(point_dim):
+            U_theta_param = THETA[n*point_dim : n*point_dim + 3]
             U_theta = Uq_jax(U_theta_param)
             
             U_x_param = point[k*3 : k*3 + 3]
@@ -326,12 +326,12 @@ def _compute_Uf6_beamspl_for_point_jax(point: jnp.ndarray, THETA: jnp.ndarray, l
 @partial(jax.jit, static_argnums=(2,))  # Make layers static
 def _compute_Uf4_ladder_for_point_jax(point: jnp.ndarray, THETA: jnp.ndarray, layers: int) -> jnp.ndarray:
     Uf = jnp.eye(4, dtype=jnp.complex64)
-    point_dim=len(point)
+    point_dim=len(point)//3
 
     for n in range(layers):
         Usf = jnp.eye(4, dtype=jnp.complex64)
-        for k in range(len(point)//3):
-            U_theta_param = THETA[k*3 + n*point_dim : k*3 + n*point_dim + 3]
+        for k in range(point_dim):
+            U_theta_param = THETA[n*point_dim : n*point_dim + 3]
             U_theta = Uq_jax(U_theta_param)
             
             U_x_param = point[k*3 : k*3 + 3]
@@ -358,12 +358,12 @@ def _compute_Uf4_ladder_for_point_jax(point: jnp.ndarray, THETA: jnp.ndarray, la
 @partial(jax.jit, static_argnums=(2,))  # Make layers static
 def _compute_Uf6_ladder_for_point_jax(point: jnp.ndarray, THETA: jnp.ndarray, layers: int) -> jnp.ndarray:
     Uf = jnp.eye(6, dtype=jnp.complex64)
-    point_dim=len(point)
+    point_dim=len(point)//3
 
     for n in range(layers):
         Usf = jnp.eye(6, dtype=jnp.complex64)
-        for k in range(len(point)//3):
-            U_theta_param = THETA[k*3 + n*point_dim : k*3 + n*point_dim + 3]
+        for k in range(point_dim):
+            U_theta_param = THETA[n*point_dim : n*point_dim + 3]
             U_theta = Uq_jax(U_theta_param)
             
             U_x_param = point[k*3 : k*3 + 3]
